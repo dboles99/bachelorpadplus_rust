@@ -161,7 +161,7 @@ aes-gcm = "0.10"
 getrandom = "0.3"
 # Only for naming recovery-journal files by a stable digest of the document's
 # path (ADR-0022). Not used for key derivation -- that is Argon2id's job.
-sha2 = "0.10"
+sha2 = "0.11"
 # Ed25519 signatures (specs.md section 15). RustCrypto-adjacent, audited, and
 # the conventional choice; composed, never reimplemented (ADR-0011).
 ed25519-dalek = { version = "2", features = ["rand_core"] }
