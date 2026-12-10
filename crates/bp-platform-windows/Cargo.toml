@@ -31,7 +31,7 @@ bp-platform = { path = "../bp-platform" }
 # * Win32_UI_Shell -- ShellExecuteW, SHChangeNotify.
 # * Win32_UI_WindowsAndMessaging -- MessageBoxW and its flags, SW_SHOWNORMAL.
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61", features = [
+windows-sys = { version = "0.101", features = [
     "Win32_Foundation",
     "Win32_System_Console",
     "Win32_System_Registry",
