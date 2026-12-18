@@ -176,4 +176,4 @@ zeroize = { version = "1", features = ["zeroize_derive"] }
 # false` drops `encoding_rs`: every caller here hands us a `&str`, so the
 # encoding-sniffing half of `saphyr` is weight with no reader.
 saphyr = { version = "0.0.12", default-features = false }
-saphyr-parser = "0.0.12"
+saphyr-parser = "0.4.1"
