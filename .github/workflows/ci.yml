@@ -47,7 +47,8 @@ jobs:
             libxkbcommon-dev libxcb1-dev libgl1-mesa-dev libwayland-dev libssl-dev \
             libxkbcommon-x11-0 libxcb-cursor0 xvfb xauth
       - name: Licence and advisory tools
-        run: cargo install --locked cargo-deny
+        # 0.22 needs Rust 1.95; this repo pins 1.94.1 in rust-toolchain.toml.
+        run: cargo install --locked cargo-deny --version 0.21.0
       - uses: Swatinem/rust-cache@v2
       # PowerShell 7 is preinstalled on both runners. On Windows the gate
       # runs its native leg only: the WSL leg (-Linux) is what the ubuntu

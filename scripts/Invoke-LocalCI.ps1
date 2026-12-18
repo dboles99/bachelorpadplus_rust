@@ -155,7 +155,7 @@ try {
     else {
         Invoke-Stage 'deny' {
             if (-not (Get-Command cargo-deny -ErrorAction SilentlyContinue)) {
-                throw "cargo-deny is not installed: cargo install --locked cargo-deny"
+                throw "cargo-deny is not installed: cargo install --locked cargo-deny --version 0.21.0"
             }
             cargo deny check
             if ($LASTEXITCODE -ne 0) { throw "cargo deny check failed" }
