@@ -157,7 +157,7 @@ toml = "1"
 # in the tree -- two versions of an AEAD is two implementations to trust.
 argon2 = "0.5"
 chacha20poly1305 = "0.10"
-aes-gcm = "0.10"
+aes-gcm = "0.11"
 getrandom = "0.3"
 # Only for naming recovery-journal files by a stable digest of the document's
 # path (ADR-0022). Not used for key derivation -- that is Argon2id's job.
