@@ -1,5 +1,29 @@
 # Next session plan
 
+## Handoff -- 18 December 2026
+
+Dependabot [PR #20](https://github.com/dboles99/bachelorpadplus_rust/pull/20)
+and [PR #19](https://github.com/dboles99/bachelorpadplus_rust/pull/19)
+merged into `main`, in that order. The final merge commit is `47e5634`.
+The [post-merge CI run](https://github.com/dboles99/bachelorpadplus_rust/actions/runs/50252244792)
+passed on Windows and Ubuntu; the
+[CodeQL run](https://github.com/dboles99/bachelorpadplus_rust/actions/runs/50252174504)
+passed for Actions and Rust. The dependency and CI-tool changes are in those
+PRs and `docs/governance/LOCAL_CI.md`.
+
+**Next session:** reconcile [`WORK_QUEUE.md`](WORK_QUEUE.md) before taking its
+top ready item. Its large-file viewer row is stale: `bp-ui` has a viewer and
+passing viewer/window tests, and [`DECISIONS_NEEDED.md`](DECISIONS_NEEDED.md)
+records U3 as answered. Mark that item done, then take the first item that is
+still ready. Read
+[`R011`](../prompts/rosettas/R011_WIRE_CAPABILITY_INTO_SHELL.md) before touching
+`bp-ui`. The manual application checks later in this file still need a person.
+
+The sections below are the September 2026 session record. Use the current
+queue, decisions and CI guidance for present work.
+
+---
+
 Rewritten 2026-09-25, at the end of the sixth build session.
 
 State: 24 crates, 1,729 tests at the end of the sixth session and over
@@ -480,15 +504,13 @@ Three sessions of evidence, worth reading before dispatching any:
 
 ## How to work in this repository
 
-- `./scripts/Invoke-LocalCI.ps1` is the gate: on Windows add `-Linux` for the
-  WSL leg; on a Linux host `pwsh -NoProfile -File scripts/Invoke-LocalCI.ps1`
-  runs every stage natively (M0-13). There is no hosted CI (ADR-0016):
-  `.github/workflows/ci.yml` runs only on `workflow_dispatch`. ADR-0016 also
-  records Actions as disabled at the repository level on 2026-08-17; that
-  setting lives on GitHub, not in the repository, and has not been
-  re-verified since.
-- `./scripts/Install-GitHooks.ps1` once per clone; the hooks run the gate.
-- Every commit in this repository has passed the gate. Keep it that way.
+- Hosted CI is the gate (ADR-0091). `.github/workflows/ci.yml` currently runs
+  only on `workflow_dispatch`, so dispatch it for each pushed commit until its
+  push trigger is restored. When hosted CI cannot run, use
+  `./scripts/Invoke-LocalCI.ps1 -Linux` on Windows for both legs.
+- `./scripts/Install-GitHooks.ps1` once per clone; the hooks run the `-Quick`
+  gate. See `docs/governance/LOCAL_CI.md` for the full gate and fallback.
+- Watch the gate for every pushed commit and resolve any red run.
 - `docs/decisions/` is the register; add an ADR when a decision has
   consequences beyond one file.
 - **Do not edit files while the gate is running.** The Linux leg re-runs
